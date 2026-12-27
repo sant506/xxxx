@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.22)
+project(XXXX VERSION 0.1.0)
+set(CMAKE_CXX_STANDARD 17)
+include(FetchContent)
+FetchContent_Declare(juce GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.10)
+FetchContent_MakeAvailable(juce)
+juce_add_plugin(XXXX FORMATS VST3 IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE
+    PLUGIN_MANUFACTURER_CODE Xxxx PLUGIN_CODE Xx01 PRODUCT_NAME "XXXX" COMPANY_NAME "XXXX")
+target_sources(XXXX PRIVATE Main.cpp)
+target_compile_definitions(XXXX PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+target_link_libraries(XXXX PRIVATE juce::juce_audio_utils)
